@@ -1,0 +1,39 @@
+syntax="proto3";
+//namespace
+package inventory.v1;//v'1' is the api version
+
+//gen folder will never touch it
+option go_package="github.com/Ctrl-Alt-Delusion534/go-grpc-microservice/gen/inventory/v1;inventoryv1";
+
+//list of remote methods
+//this is what grpc turns into server and client
+service InventoryService {
+    //these are rpcs
+    //remote procedure call
+    //this is unary rpc
+    rpc CheckStock(CheckStockRequest) returns (CheckStockResponse);
+    rpc ReserveStock(ReserveStockRequest) returns (ReserveStockResponse);
+}
+
+//a message is a bundle of named fields
+//like a go struct
+
+message CheckStockRequest {
+    //every field has a type and a name and a number
+    //permanent identity on the wire. it is not a default number
+    string sku= 1;
+}
+message CheckStockResponse{
+    string sku=1;
+    int32 available=2;
+}
+message ReserveStockRequest{
+    string sku=1;
+    int32 quantity=2;
+}
+message ReserveStockResponse{
+    string sku=1;
+    int32 remaining=2;
+}
+
+

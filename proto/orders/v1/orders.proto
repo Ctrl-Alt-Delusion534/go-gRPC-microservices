@@ -1,0 +1,47 @@
+syntax="proto3";
+
+// namespace
+package orders.v1;
+
+option go_package="github.com/Ctrl-Alt-Delusion534/go-grpc-microservice/gen/orders/v1;ordersv1";
+
+service OrdersService {
+    rpc CreateOrder(CreateOrderRequest) returns (CreateOrderResponse);
+    rpc GetOrder(GetOrderRequest) returns (GetOrderResponse);
+    rpc SetStatus(SetStatusRequest) returns (SetStatusResponse);
+}
+
+message CreateOrderRequest {
+    string sku=1;
+    int32 quantity=2;
+}
+
+message CreateOrderResponse {
+    string id=1;
+    string sku=2;
+    int32 quantity=3;
+    string status=4;
+    int64 created_at=5;
+}
+
+message GetOrderRequest {
+    string id=1;
+}
+
+message GetOrderResponse {
+    string id=1;
+    string sku=2;
+    int32 quantity=3;
+    string status=4;
+    int64 created_at=5;
+}
+
+message SetStatusRequest {
+    string id=1;
+    string status=2;
+}
+
+message SetStatusResponse {
+    string id=1;
+    string status=2;
+}
